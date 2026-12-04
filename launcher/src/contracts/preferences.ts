@@ -22,6 +22,7 @@ export interface WeatherLocation {
 }
 export interface SettingsValues {
   aeroClockStyle: "vertical" | "horizontal" | "minimal" | "bold";
+  artPhoto: boolean;
   background: string;
   clockLayout: "classic" | "custom";
   clockPosition: "start" | "end";

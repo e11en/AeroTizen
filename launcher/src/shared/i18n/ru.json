@@ -122,6 +122,8 @@
   "wallpaper.auto": "Автоматически (погода)",
   "wallpaper.type": "Тип фона",
   "wallpaper.photoHint": "Фотографии меняются с погодой и временем суток.",
+  "wallpaper.art": "Искусство",
+  "wallpaper.artHint": "Спокойные картины из открытых коллекций. Картина меняется каждые 15 минут.",
   "wallpaper.unavailable": "На этом устройстве сохранённый фон показан без анимации.",
   "wallpaper.speedLabel": "Скорость фона",
   "wallpaper.speed": "Скорость",

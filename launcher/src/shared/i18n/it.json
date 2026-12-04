@@ -122,6 +122,8 @@
   "wallpaper.auto": "Automatico (meteo)",
   "wallpaper.type": "Tipo di sfondo",
   "wallpaper.photoHint": "Le foto cambiano con il meteo e l’ora del giorno.",
+  "wallpaper.art": "Arte",
+  "wallpaper.artHint": "Dipinti rilassanti da collezioni pubbliche. L’opera cambia ogni 15 minuti.",
   "wallpaper.unavailable": "Su questo dispositivo lo sfondo salvato viene mostrato senza animazioni.",
   "wallpaper.speedLabel": "Velocità dello sfondo",
   "wallpaper.speed": "Velocità",

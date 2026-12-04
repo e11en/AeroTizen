@@ -122,6 +122,8 @@
   "wallpaper.auto": "Automático (tempo)",
   "wallpaper.type": "Tipo de fundo",
   "wallpaper.photoHint": "As fotos mudam com o clima e a hora do dia.",
+  "wallpaper.art": "Arte",
+  "wallpaper.artHint": "Pinturas tranquilas de acervos públicos. A obra muda a cada 15 minutos.",
   "wallpaper.unavailable": "Seu papel de parede salvo aparece sem animação neste aparelho.",
   "wallpaper.speedLabel": "Velocidade do fundo",
   "wallpaper.speed": "Velocidade",

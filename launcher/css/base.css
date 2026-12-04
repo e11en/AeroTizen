@@ -5,7 +5,7 @@
 
 /* Page reset and shell visibility. */
 
-body.tv [data-weather-photo] {
+body.tv [data-photo] {
   display: none;
 }
 

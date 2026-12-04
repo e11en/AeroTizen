@@ -75,6 +75,7 @@ export const normalizeSettings = (
     customColour: normalizeColour(data.customColour, defaults.customColour),
     customGradient: normalizeGradient(data.customGradient, defaults.customGradient),
     weatherPhoto: boolean(data.weatherPhoto, defaults.weatherPhoto),
+    artPhoto: boolean(data.artPhoto, defaults.artPhoto),
     speed:
       typeof data.speed === "number" && Number.isFinite(data.speed)
         ? Math.max(speedRange.MIN, Math.min(speedRange.MAX, data.speed))

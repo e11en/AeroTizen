@@ -122,6 +122,8 @@
   "wallpaper.auto": "Automatisch (Wetter)",
   "wallpaper.type": "Hintergrundtyp",
   "wallpaper.photoHint": "Die Fotos wechseln je nach Wetter und Tageszeit.",
+  "wallpaper.art": "Kunst",
+  "wallpaper.artHint": "Ruhige Gemälde aus öffentlichen Sammlungen. Das Kunstwerk wechselt alle 15 Minuten.",
   "wallpaper.unavailable": "Dein gespeicherter Hintergrund wird auf diesem Gerät ohne Animation angezeigt.",
   "wallpaper.speedLabel": "Hintergrundgeschwindigkeit",
   "wallpaper.speed": "Geschwindigkeit",

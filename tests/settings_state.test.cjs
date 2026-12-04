@@ -18,6 +18,7 @@ const harness = () => {
     homeCardColumns: 3,
     homeAppLayout: "grid",
     weatherPhoto: false,
+    artPhoto: false,
     showWeather: true,
     showTime: true,
     showNetwork: true,
@@ -234,6 +235,20 @@ test("weather wallpaper action preserves background and speed and refreshes the 
   h.actions.setWeatherPhoto(false);
   assert.equal(h.settings.getSnapshot().weatherPhoto, false);
   assert.equal(h.saves, 2);
+});
+
+test("art and weather wallpapers are mutually exclusive and preset choices clear both", () => {
+  const h = harness();
+  h.actions.setWeatherPhoto(true);
+  h.actions.setArtPhoto(true);
+  assert.equal(h.settings.getSnapshot().artPhoto, true);
+  assert.equal(h.settings.getSnapshot().weatherPhoto, false);
+  h.actions.setWeatherPhoto(true);
+  assert.equal(h.settings.getSnapshot().artPhoto, false);
+  h.actions.setArtPhoto(true);
+  h.actions.setBackground("black");
+  assert.equal(h.settings.getSnapshot().artPhoto, false);
+  assert.equal(h.settings.getSnapshot().weatherPhoto, false);
 });
 
 test("Continue Watching selection is persisted with immutable snapshots", () => {

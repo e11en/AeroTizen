@@ -122,6 +122,8 @@
   "wallpaper.auto": "Automatique (météo)",
   "wallpaper.type": "Type d’arrière-plan",
   "wallpaper.photoHint": "Les photos changent selon la météo et le moment de la journée.",
+  "wallpaper.art": "Art",
+  "wallpaper.artHint": "Peintures apaisantes issues de collections publiques. L’œuvre change toutes les 15 minutes.",
   "wallpaper.unavailable": "Sur cet appareil, votre fond d’écran s’affiche sans animation.",
   "wallpaper.speedLabel": "Vitesse de l’arrière-plan",
   "wallpaper.speed": "Vitesse",

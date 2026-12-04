@@ -7,10 +7,11 @@ import { createStore } from "../shared/state/createStore";
 
 import { BackgroundLayer } from "./BackgroundLayer/BackgroundLayer";
 import { BackgroundSceneView } from "./BackgroundSceneView/BackgroundSceneView";
+import { artPhotoUrl, createArtPhoto } from "./createArtPhoto";
 import type { BackgroundState } from "./createBackgrounds";
 import { createBackgrounds } from "./createBackgrounds";
-import { createWeatherPhoto } from "./createWeatherPhoto";
-import { WeatherPhotoView } from "./WeatherPhotoView/WeatherPhotoView";
+import { createWeatherPhoto, weatherPhotoUrl } from "./createWeatherPhoto";
+import { PhotoView } from "./PhotoView/PhotoView";
 import { probeWebGL } from "./webglParticles";
 
 export const mountBackgrounds = (
@@ -57,15 +58,14 @@ export const mountBackgrounds = (
       );
     },
   });
+  const photoAllowed = () => previewBackground === null && runtime.inputs.getSnapshot().playback === "idle";
   const photo = createWeatherPhoto(
     weather,
-    () =>
-      previewBackground === null &&
-      runtime.settings.getSnapshot().weatherPhoto === true &&
-      runtime.inputs.getSnapshot().playback === "idle",
+    () => photoAllowed() && runtime.settings.getSnapshot().weatherPhoto === true,
     window,
   );
-  const { getSnapshot } = photo;
+  const art = createArtPhoto(() => photoAllowed() && runtime.settings.getSnapshot().artPhoto === true, window);
+  const getSnapshot = () => photo.getSnapshot() ?? art.getSnapshot();
   const restoreWallpaper = () => {
     if (runtime.inputs.getSnapshot().playback !== "playing") {
       const settings = runtime.settings.getSnapshot();
@@ -78,15 +78,24 @@ export const mountBackgrounds = (
       }
     }
   };
-  const unsubscribe = photo.subscribe(() => {
+  const onPhotoChange = () => {
     if (!getSnapshot()) {
       restoreWallpaper();
     }
-  });
-  render(<WeatherPhotoView onVisible={backgrounds.bridge.suspend} photo={photo} />, photoHost);
+  };
+  const unsubscribePhoto = photo.subscribe(onPhotoChange);
+  const unsubscribeArt = art.subscribe(onPhotoChange);
+  render(
+    <>
+      <PhotoView kind="weather" onVisible={backgrounds.bridge.suspend} photo={photo} url={weatherPhotoUrl} />
+      <PhotoView kind="art" onVisible={backgrounds.bridge.suspend} photo={art} url={artPhotoUrl} />
+    </>,
+    photoHost,
+  );
   const apply = () => {
     const previous = getSnapshot();
     photo.update();
+    art.update();
     // The subscription restores the wallpaper when an active photo clears.
     if (!previous && !getSnapshot()) {
       restoreWallpaper();
@@ -101,8 +110,10 @@ export const mountBackgrounds = (
       apply();
     },
     dispose() {
-      unsubscribe();
+      unsubscribePhoto();
+      unsubscribeArt();
       photo.dispose();
+      art.dispose();
       render(null, photoHost);
       backgrounds.dispose();
     },

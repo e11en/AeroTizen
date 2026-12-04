@@ -122,6 +122,8 @@
   "wallpaper.auto": "تلقائي (حسب الطقس)",
   "wallpaper.type": "نوع الخلفية",
   "wallpaper.photoHint": "تتغير الصور مع الطقس ووقت اليوم.",
+  "wallpaper.art": "فن",
+  "wallpaper.artHint": "لوحات هادئة من مجموعات عامة. تتغير اللوحة كل 15 دقيقة.",
   "wallpaper.unavailable": "تظهر خلفيتك المحفوظة بدون حركة على هذا الجهاز.",
   "wallpaper.speedLabel": "سرعة الخلفية",
   "wallpaper.speed": "السرعة",

@@ -14,6 +14,7 @@ export const DEFAULT_SETTINGS: SettingsDefaults = {
   customColour: DEFAULT_CUSTOM_COLOUR,
   customGradient: DEFAULT_CUSTOM_GRADIENT,
   weatherPhoto: false,
+  artPhoto: false,
   speed: 1,
   showWeather: true,
   showTime: true,

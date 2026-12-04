@@ -74,8 +74,13 @@ export const createSettingsActions = (
           const preview = draftBackground(colour);
           const patch: Partial<SettingsValues> =
             preview.kind === "solid"
-              ? { background: "custom", customColour: preview.colour, weatherPhoto: false }
-              : { background: "custom-gradient", customGradient: preview.gradient, weatherPhoto: false };
+              ? { background: "custom", customColour: preview.colour, weatherPhoto: false, artPhoto: false }
+              : {
+                  background: "custom-gradient",
+                  customGradient: preview.gradient,
+                  weatherPhoto: false,
+                  artPhoto: false,
+                };
           commit(patch, () => {
             services.applyBackground();
           });
@@ -85,7 +90,10 @@ export const createSettingsActions = (
     },
     setTheme: (theme) => commit({ theme }),
     setPerformanceMode: (performanceMode) => commit({ performanceMode }, services.applyBackground),
-    setWeatherPhoto: (weatherPhoto) => commit({ weatherPhoto }, services.applyBackground),
+    setWeatherPhoto: (weatherPhoto) =>
+      commit(weatherPhoto ? { weatherPhoto, artPhoto: false } : { weatherPhoto }, services.applyBackground),
+    setArtPhoto: (artPhoto) =>
+      commit(artPhoto ? { artPhoto, weatherPhoto: false } : { artPhoto }, services.applyBackground),
     setContinueWatching: (continueWatching) => commit({ continueWatching }),
     setContinueWatchingCoverArt: (continueWatchingCoverArt) => commit({ continueWatchingCoverArt }),
     setContinueWatchingHeadingVisible: (showContinueWatchingHeading) => commit({ showContinueWatchingHeading }),
@@ -95,7 +103,8 @@ export const createSettingsActions = (
         continueWatchingApps: selected.includes(id) ? selected.filter((app) => app !== id) : [...selected, id],
       });
     },
-    setBackground: (background) => commit({ background, weatherPhoto: false }, services.applyBackground),
+    setBackground: (background) =>
+      commit({ background, weatherPhoto: false, artPhoto: false }, services.applyBackground),
     setWeatherVisible: (showWeather) => commit({ showWeather }),
     setLocationVisible: (weatherShowLocation) => commit({ weatherShowLocation }),
     setTempUnit: (tempUnit) => commit({ tempUnit }),

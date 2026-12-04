@@ -92,6 +92,9 @@ def build_launcher(root, output, tag=None):
         weather = launcher / "assets/weather"
         files.extend(weather / f"{scene}.jpg" for scene in scenes)
         files.extend(weather / name for name in ("CREDITS.md", "MANIFEST.json"))
+        art = launcher / "assets/art"
+        files.extend(sorted(art.glob("*.jpg")))
+        files.append(art / "CREDITS.md")
     for name in (
         "js/launcher-ui.js",
         "service/index.js",

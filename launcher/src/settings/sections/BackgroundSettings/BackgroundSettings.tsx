@@ -22,6 +22,7 @@ const WALLPAPER_CATEGORY_OPTIONS = [
   { value: "solid", labelKey: "wallpaper.solid" },
   { value: "gradient", labelKey: "wallpaper.gradients" },
   { value: "animated", labelKey: "wallpaper.animated" },
+  { value: "art", labelKey: "wallpaper.art" },
 ] as const;
 
 interface Props extends SettingsSectionProps {
@@ -33,6 +34,9 @@ interface Props extends SettingsSectionProps {
 const getInitialCategory = (settings: SettingsSectionProps["settings"], selected?: BackgroundOption) => {
   if (settings.weatherPhoto) {
     return "photo";
+  }
+  if (settings.artPhoto) {
+    return "art";
   }
   if (selected?.anim) {
     return "animated";
@@ -107,12 +111,18 @@ export const BackgroundSettings = ({ settings, actions, config, backgrounds: lis
           options={WALLPAPER_CATEGORY_OPTIONS}
           onSelect={(category) => {
             flushSync(() => setFilter(category));
-            actions.setWeatherPhoto(category === "photo");
+            if (category === "art") {
+              actions.setArtPhoto(true);
+            } else {
+              actions.setArtPhoto(false);
+              actions.setWeatherPhoto(category === "photo");
+            }
             navigation.invalidate();
           }}
         />
       </SettingsField>
       {show("photo") && <SettingsHint class={styles.hint}>{t("wallpaper.photoHint")}</SettingsHint>}
+      {show("art") && <SettingsHint class={styles.hint}>{t("wallpaper.artHint")}</SettingsHint>}
       <SettingsSection title={t("wallpaper.animated")} hidden={!show("animated")}>
         {unavailable && <SettingsHint>{t("wallpaper.unavailable")}</SettingsHint>}
         <div id="bg-anim" class={styles.swatches}>

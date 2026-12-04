@@ -68,6 +68,7 @@ export interface SettingsActions {
   openGradientPicker(): void;
   openStore(): void;
   saveInputName(port: string, value: string): void;
+  setArtPhoto(enabled: boolean): void;
   setBackground(background: string): void;
   setClockLayout(layout: "classic" | SettingsValues["aeroClockStyle"]): void;
   setClockPosition(position: SettingsValues["clockPosition"]): void;
