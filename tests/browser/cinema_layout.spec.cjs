@@ -54,10 +54,9 @@ test("Cinema switches layouts and follows remote focus across the Home rails", a
       .poll(() =>
         home.evaluate((node) => {
           const shortcuts = node.querySelector("[data-header-shortcuts]").getBoundingClientRect();
-          const tabs = node.querySelector("[data-header-tabs]").getBoundingClientRect();
           const row = node.querySelector("#continue-section").getBoundingClientRect();
           const details = node.querySelector("[data-cinema-feature]").getBoundingClientRect();
-          const above = details.top - Math.max(shortcuts.bottom, tabs.bottom);
+          const above = details.top - shortcuts.bottom;
           const below = row.top - details.bottom;
           return Math.max(Math.abs(above - below), -above, -below);
         }),
@@ -114,7 +113,7 @@ test("Cinema switches layouts and follows remote focus across the Home rails", a
     await expect(programmes.nth(4)).not.toBeInViewport({ ratio: 0.95 });
 
     await page.keyboard.press("ArrowUp");
-    await expect(page.locator("#home-tab")).toBeFocused();
+    await expect(page.locator("#apps-toggle")).toBeFocused();
     const firstCard = await programmes.first().boundingBox();
     expect(firstCard.width / firstCard.height).toBeCloseTo(16 / 9);
     await expect
@@ -245,10 +244,7 @@ test("Cinema switches layouts and follows remote focus across the Home rails", a
   });
 
   await test.step("Use All Apps and restore the saved Standard arrangement", async () => {
-    await page.locator("#home-tab").click();
-    await page.keyboard.press("ArrowRight");
-    await expect(page.locator("#apps-tab")).toBeFocused();
-    await page.keyboard.press("Enter");
+    await page.locator("#apps-toggle").click();
     await expect(page.locator("#grid")).toHaveAttribute("data-columns", "5");
     await page.locator("#gear").click();
     await openCategory(page, "appearance");

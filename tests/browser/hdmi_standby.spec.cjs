@@ -125,7 +125,7 @@ test(`remote ${exitKey} exits embedded Live TV fallback and restores Home contro
   await expect(tile).toHaveAttribute("data-focused", "true");
   expect(await page.evaluate(() => window.inputTest.calls)).toEqual(["setSource", "show", "hide"]);
   await page.keyboard.press("ArrowUp");
-  await expect(page.locator("#home-tab")).toBeFocused();
+  await expect(page.locator("#apps-toggle")).toBeFocused();
   expect(errors).toEqual([]);
 });
 test("unplug clears ACTIVE and a stale visible tile cannot open a black input", async ({ page }) => {

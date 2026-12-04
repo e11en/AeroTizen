@@ -8,8 +8,7 @@ import type { HomeEnvironment, HomeMenuChoice, HomeState, Page } from "../types"
 
 import { revealHorizontalItem } from "./horizontalScroll";
 
-const HEADER_KEYS = ["gear", "samsung-home-shortcut", "home-tab", "apps-tab"] as const;
-const CLOCK_FIRST_HEADER_KEYS = ["home-tab", "apps-tab", "gear", "samsung-home-shortcut"] as const;
+const HEADER_KEYS = ["gear", "samsung-home-shortcut", "apps-toggle"] as const;
 // Reserve 16px for the focus outline beyond the 112px top and 80px bottom fades.
 const TOP_SCROLL_CLEARANCE = 128;
 const BOTTOM_SCROLL_CLEARANCE = 96;
@@ -33,7 +32,7 @@ const getSelectedKey = (rows: Rows, selected: string, started: boolean) => {
   if (rows.some((row) => row.includes(selected))) {
     return selected;
   }
-  return first || "home-tab";
+  return first || "apps-toggle";
 };
 
 const getScrollOffset = ({
@@ -75,7 +74,6 @@ const getVerticalColumn = ({
   row,
   target,
   selected,
-  page,
   nodes,
   getViewport,
 }: {
@@ -83,12 +81,11 @@ const getVerticalColumn = ({
   row: number;
   target: number;
   selected: string;
-  page: Page;
   nodes: ReadonlyMap<string, HTMLElement>;
   getViewport(key: string): HTMLElement | null;
 }) => {
   if (target === 0) {
-    return rows[0].indexOf(page === "home" ? "home-tab" : "apps-tab");
+    return rows[0].indexOf("apps-toggle");
   }
   if (row === 0) {
     return 0;
@@ -192,8 +189,7 @@ export const createHomeController = (
     const appRows = Array.from({ length: Math.ceil(all.length / rowLength) }, (_, index) =>
       all.slice(index * rowLength, (index + 1) * rowLength),
     );
-    const clockFirst = preferences.clockPosition === "start";
-    const allRows: (readonly string[])[] = [clockFirst ? CLOCK_FIRST_HEADER_KEYS : HEADER_KEYS];
+    const allRows: (readonly string[])[] = [HEADER_KEYS];
     if (page === "apps") {
       allRows.push(...appRows);
       if (appKeys.length) {
@@ -325,7 +321,7 @@ export const createHomeController = (
     navigated = true;
     cancelPress();
     endMove();
-    update({ page, appsEndOffset: 0, scroll: 0, menu: null, selected: page === "home" ? "home-tab" : "apps-tab" });
+    update({ page, appsEndOffset: 0, scroll: 0, menu: null, selected: "apps-toggle" });
     focus();
   };
   const activate = (key: string) => {
@@ -338,8 +334,8 @@ export const createHomeController = (
       } else {
         runtime.homewatch.useSamsungHome();
       }
-    } else if (key === "home-tab" || key === "apps-tab") {
-      showPage(key === "home-tab" ? "home" : "apps");
+    } else if (key === "apps-toggle") {
+      showPage(state.getSnapshot().page === "home" ? "apps" : "home");
     } else if (key === "back-to-top") {
       select(ADD_APPS_KEY);
     } else if (key === ADD_APPS_KEY) {
@@ -395,7 +391,7 @@ export const createHomeController = (
       const after = ids();
       const nextApp = after[Math.min(Math.max(at, 0), after.length - 1)];
       const firstInput = inventory.getSnapshot().inputs[0];
-      const fallback = firstInput ? sourceKey(firstInput) : "home-tab";
+      const fallback = firstInput ? sourceKey(firstInput) : "apps-toggle";
       update({ selected: nextApp ? "app:" + nextApp : fallback });
     }
     focus();
@@ -469,7 +465,6 @@ export const createHomeController = (
             row,
             target,
             selected: current.selected,
-            page: current.page,
             nodes,
             getViewport: (key) => getScroller(key)?.viewport || null,
           });

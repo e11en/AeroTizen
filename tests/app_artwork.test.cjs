@@ -1,7 +1,7 @@
 const assert = require("node:assert/strict");
 const test = require("node:test");
 const { loadTypeScript } = require("./helpers/load_typescript.cjs");
-const { artworkSources, packageIcon } = loadTypeScript("launcher/src/shared/apps/appArtwork.ts");
+const { artworkSources, bundledArtwork, packageIcon } = loadTypeScript("launcher/src/shared/apps/appArtwork.ts");
 const { describeApp } = loadTypeScript("launcher/src/shared/apps/appPresentation.ts");
 
 function runtime(tv = false) {
@@ -118,4 +118,16 @@ test("TV-installed icons are artwork candidates for known and unknown apps", () 
   assert.equal(A.artwork.sources({ id: "111299001912", name: "YouTube", icon: cached }).length, 2);
   assert.equal(A.artwork.packageIcon({ icon: cached }), "");
   assert.equal(A.artwork.packageIcon({ icon: "local/icon.png" }), "local/icon.png");
+});
+
+test("bundled tiles replace missing Samsung artwork for Jellyfin, NPO Start and Videoland on the TV", () => {
+  const fs = require("node:fs");
+  const path = require("node:path");
+  for (const name of ["Jellyfin", "NPO Start", "Videoland"]) {
+    const [source] = artworkSources({ id: "pkg." + name, name }, { tv: true });
+    assert.equal(source, bundledArtwork({ name }));
+    assert.ok(fs.existsSync(path.join(__dirname, "..", "launcher", source)), source);
+    assert.deepEqual(artworkSources({ id: "pkg." + name, name }, { tv: false }), []);
+  }
+  assert.equal(bundledArtwork({ name: "Netflix" }), "");
 });

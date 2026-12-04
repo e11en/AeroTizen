@@ -44,9 +44,11 @@ const headerFit = (page) =>
   page.evaluate(
     ([parts, temperature]) => {
       const box = (selector) => document.querySelector(selector).getBoundingClientRect();
-      const tabs = box("[data-header-tabs]");
+      const shortcuts = box("[data-header-shortcuts] > :last-child");
       const [reading, date] = [box(temperature), box("#date")];
-      const gaps = parts.map((part) => Math.round(Math.max(tabs.left - box(part).right, box(part).left - tabs.right)));
+      const gaps = parts.map((part) =>
+        Math.round(Math.max(shortcuts.left - box(part).right, box(part).left - shortcuts.right)),
+      );
       return {
         nearestPart: Math.min(...gaps),
         readingToDate: Math.round(Math.max(date.left - reading.right, reading.left - date.right)),
@@ -68,7 +70,7 @@ for (const [theme, language] of [
     const fit = await headerFit(page);
     expect(fit.nearestPart).toBeGreaterThan(0);
     expect(fit.readingToDate).toBeGreaterThan(0);
-    await expect(page.locator("[data-header-tabs]")).toBeInViewport();
+    await expect(page.locator("#apps-toggle")).toBeInViewport();
   });
 }
 
@@ -77,14 +79,14 @@ test("the clock position setting puts the status first and the remote follows th
   const headerOrder = () =>
     page.evaluate(() => {
       const left = (selector) => document.querySelector(selector).getBoundingClientRect().left;
-      return ["[data-header-status]", "[data-header-tabs]", "[data-header-shortcuts]"]
+      return ["[data-header-status]", "[data-header-shortcuts]"]
         .map((selector) => [selector, left(selector)])
         .sort((a, b) => a[1] - b[1])
         .map(([selector]) => selector);
     });
 
   await test.step("the status is last by default", async () => {
-    expect(await headerOrder()).toEqual(["[data-header-shortcuts]", "[data-header-tabs]", "[data-header-status]"]);
+    expect(await headerOrder()).toEqual(["[data-header-shortcuts]", "[data-header-status]"]);
   });
 
   await test.step("choosing the start in Settings moves the status first and the setting survives a reload", async () => {
@@ -92,20 +94,18 @@ test("the clock position setting puts the status first and the remote follows th
     await openCategory(page, "status");
     await page.locator('[data-key="clock-position:start"]').click();
     await closeSettings(page);
-    expect(await headerOrder()).toEqual(["[data-header-status]", "[data-header-tabs]", "[data-header-shortcuts]"]);
+    expect(await headerOrder()).toEqual(["[data-header-status]", "[data-header-shortcuts]"]);
     await page.reload();
     await page.waitForFunction(() => AeroTizen.apps.getSnapshot().ready);
-    expect(await headerOrder()).toEqual(["[data-header-status]", "[data-header-tabs]", "[data-header-shortcuts]"]);
+    expect(await headerOrder()).toEqual(["[data-header-status]", "[data-header-shortcuts]"]);
   });
 
-  await test.step("the arrow keys go from the tabs to the shortcuts in the order they are drawn", async () => {
+  await test.step("the arrow keys move across the shortcuts in the order they are drawn", async () => {
     await page.keyboard.press("ArrowUp");
-    await expect(page.locator("#home-tab")).toBeFocused();
-    await page.keyboard.press("ArrowRight");
-    await expect(page.locator("#apps-tab")).toBeFocused();
-    await page.keyboard.press("ArrowRight");
-    await expect(page.locator("#gear")).toBeFocused();
-    await page.keyboard.press("ArrowRight");
+    await expect(page.locator("#apps-toggle")).toBeFocused();
+    await page.keyboard.press("ArrowLeft");
     await expect(page.locator("#samsung-home-shortcut")).toBeFocused();
+    await page.keyboard.press("ArrowLeft");
+    await expect(page.locator("#gear")).toBeFocused();
   });
 });

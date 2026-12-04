@@ -1,4 +1,4 @@
-import { House, Settings } from "lucide-preact";
+import { House, LayoutGrid, Settings } from "lucide-preact";
 
 import { useStore, useStoreSelector } from "../../../shared/hooks/useStore";
 import { useTranslation } from "../../../shared/i18n/useTranslation";
@@ -48,31 +48,18 @@ export const HomeHeader = ({ env }: { env: HomeEnvironment }) => {
         >
           <Icon icon={House} />
         </HomeControl>
-        <NetworkStatus status={env.status} />
-      </div>
-      <nav class={styles.tabs} data-header-tabs aria-label={t("home.views")}>
-        <HeaderFocusIndicator env={env} group="tabs" theme={settings.theme} />
         <HomeControl
           env={env}
-          id="home-tab"
-          controlKey="home-tab"
-          className={styles.tab}
-          title={t("home.home")}
-          pressed={page === "home"}
-        >
-          {t("home.home")}
-        </HomeControl>
-        <HomeControl
-          env={env}
-          id="apps-tab"
-          controlKey="apps-tab"
-          className={styles.tab}
-          title={t("home.allApps")}
+          id="apps-toggle"
+          controlKey="apps-toggle"
+          className={styles.shortcut}
+          title={t(page === "apps" ? "home.home" : "home.allApps")}
           pressed={page === "apps"}
         >
-          {t("home.allApps")}
+          <Icon icon={LayoutGrid} />
         </HomeControl>
-      </nav>
+        <NetworkStatus status={env.status} />
+      </div>
       <HeaderStatus settings={env.settings} status={env.status} clock={env.runtime.clock} />
     </header>
   );

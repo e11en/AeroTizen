@@ -95,6 +95,8 @@ def build_launcher(root, output, tag=None):
         art = launcher / "assets/art"
         files.extend(sorted(art.glob("*.jpg")))
         files.append(art / "CREDITS.md")
+    files.extend(sorted((launcher / "assets/apps").glob("*.png")))
+    files.append(launcher / "assets/apps/CREDITS.md")
     for name in (
         "js/launcher-ui.js",
         "service/index.js",

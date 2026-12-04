@@ -279,9 +279,9 @@ test("opt-in discovery, selection, merged row, remote navigation, launch and res
       id: prime,
       control: { data: [{ key: "PAYLOAD", value: [JSON.stringify({ values: "watch?id=p1" })] }] },
     });
-  await page.locator("#apps-tab").click();
+  await page.locator("#apps-toggle").click();
   await expect(page.locator("#continue-section")).toBeHidden();
-  await page.locator("#home-tab").click();
+  await page.locator("#apps-toggle").click();
   await expect(page.locator("#continue-section")).toBeVisible();
   await page.reload();
   await expect(page.locator("#continue-items > [data-key]")).toHaveCount(7);

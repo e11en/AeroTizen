@@ -7,10 +7,7 @@ import type { HomeEnvironment } from "../../types";
 
 import styles from "./HeaderFocusIndicator.module.css";
 
-const GROUP_KEYS: Record<"tabs" | "shortcuts", readonly string[]> = {
-  tabs: ["home-tab", "apps-tab"],
-  shortcuts: ["gear", "samsung-home-shortcut"],
-};
+const SHORTCUT_KEYS: readonly string[] = ["gear", "samsung-home-shortcut", "apps-toggle"];
 
 interface PlateBox {
   height: string;
@@ -21,25 +18,12 @@ interface PlateBox {
 const sameBox = (first: PlateBox, second: PlateBox) =>
   first.transform === second.transform && first.width === second.width && first.height === second.height;
 
-export const HeaderFocusIndicator = ({
-  env,
-  group = "shortcuts",
-  theme,
-}: {
-  env: HomeEnvironment;
-  group?: "shortcuts" | "tabs";
-  theme: Theme;
-}) => {
+export const HeaderFocusIndicator = ({ env, theme }: { env: HomeEnvironment; theme: Theme }) => {
   const { language } = useTranslation();
-  const tabs = group === "tabs";
-  const keys = GROUP_KEYS[group];
-  const focused = useStoreSelector(env.state, (state) => state.active && keys.includes(state.selected));
-  const key = useStoreSelector(env.state, (state) => {
-    if (state.active && keys.includes(state.selected)) {
-      return state.selected;
-    }
-    return tabs ? state.page + "-tab" : "";
-  });
+  const focused = useStoreSelector(env.state, (state) => state.active && SHORTCUT_KEYS.includes(state.selected));
+  const key = useStoreSelector(env.state, (state) =>
+    state.active && SHORTCUT_KEYS.includes(state.selected) ? state.selected : "",
+  );
   const previousKey = useRef<string>();
   const [plate, setPlate] = useState({
     motion: false,
@@ -95,9 +79,9 @@ export const HeaderFocusIndicator = ({
   return (
     <div
       aria-hidden="true"
-      class={styles.indicator + " " + (tabs ? styles.tabs : styles.shortcuts)}
-      data-header-focus={group}
-      data-visible={tabs || focused ? "true" : undefined}
+      class={styles.indicator + " " + styles.shortcuts}
+      data-header-focus="shortcuts"
+      data-visible={focused ? "true" : undefined}
       data-focused={focused ? "true" : undefined}
       data-motion={plate.motion ? "true" : "false"}
       style={plate.style}
