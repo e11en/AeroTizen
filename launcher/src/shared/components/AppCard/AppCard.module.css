@@ -17,6 +17,9 @@
   border-radius: var(--home-card-radius, 10px);
   background: var(--app-background, var(--app-placeholder-surface));
   box-shadow: var(--home-card-shadow, none);
+  &:not([data-focused="true"]) {
+    opacity: var(--app-tile-opacity, 1);
+  }
 
   &::after {
     content: "";

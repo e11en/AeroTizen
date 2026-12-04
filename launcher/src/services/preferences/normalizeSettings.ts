@@ -1,6 +1,7 @@
 import { normalizeColour } from "../../backgrounds/colours";
 import { normalizeGradient } from "../../backgrounds/gradients";
 import type { SettingsDefaults, SettingsPreferences, WeatherLocation } from "../../contracts/preferences";
+import { TILE_OPACITY_VALUES } from "../../shared/apps/appCardSizes";
 import { HOME_LAYOUT_IDS } from "../../shared/homeLayout";
 
 const record = (value: unknown): Record<string, unknown> =>
@@ -69,6 +70,7 @@ export const normalizeSettings = (
     performanceMode: boolean(data.performanceMode, defaults.performanceMode),
     homeCardColumns:
       typeof columns === "number" && [3, 4, 5, 6, 7, 8].includes(columns) ? columns : defaults.homeCardColumns,
+    tileOpacity: TILE_OPACITY_VALUES.includes(data.tileOpacity) ? data.tileOpacity : defaults.tileOpacity,
     homeAppLayout: choice(data.homeAppLayout, ["grid", "scroll"], defaults.homeAppLayout),
     homeLayout: choice(data.homeLayout, HOME_LAYOUT_IDS, defaults.homeLayout),
     background: text(data.background, defaults.background),

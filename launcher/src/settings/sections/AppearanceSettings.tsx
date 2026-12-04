@@ -1,4 +1,4 @@
-import { APP_CARD_SIZE_OPTIONS } from "../../shared/apps/appCardSizes";
+import { APP_CARD_SIZE_OPTIONS, TILE_OPACITY_OPTIONS } from "../../shared/apps/appCardSizes";
 import { getHomeLayout, HOME_LAYOUT_OPTIONS } from "../../shared/homeLayout";
 import { useTranslation } from "../../shared/i18n/useTranslation";
 import { ChoiceGroup } from "../components/ChoiceGroup";
@@ -52,6 +52,15 @@ export const AppearanceSettings = ({ settings, actions }: SettingsSectionProps) 
           value={String(settings.homeCardColumns)}
           options={APP_CARD_SIZE_OPTIONS}
           onSelect={(value) => actions.setHomeCardColumns(Number(value))}
+        />
+      </SettingsField>
+      <SettingsField title={t("appearance.tileOpacity")}>
+        <ChoiceGroup
+          id="tile-opacity"
+          label={t("appearance.tileOpacity")}
+          value={String(settings.tileOpacity)}
+          options={TILE_OPACITY_OPTIONS}
+          onSelect={(value) => actions.setTileOpacity(Number(value))}
         />
       </SettingsField>
       <SettingsField title={t("appearance.homeLayout")} hidden={appArrangement !== "preference"}>

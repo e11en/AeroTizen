@@ -52,6 +52,8 @@ export interface SettingsValues {
   speed: number;
   tempUnit: TemperatureUnit;
   theme: Theme;
+  // Percentage opacity of unfocused Home app tiles.
+  tileOpacity: number;
   timeFormat: TimeFormat;
   timeZone: TimeZoneSource;
   weatherLocation: WeatherLocation | null;

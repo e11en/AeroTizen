@@ -8,6 +8,7 @@ export const DEFAULT_SETTINGS: SettingsDefaults = {
   theme: "classic",
   performanceMode: false,
   homeCardColumns: 3,
+  tileOpacity: 100,
   homeAppLayout: "grid",
   homeLayout: DEFAULT_HOME_LAYOUT,
   background: "aurora",

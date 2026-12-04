@@ -127,6 +127,7 @@ export const createSettingsActions = (
     setInputsHeadingVisible: (showInputsHeading) => commit({ showInputsHeading }),
     setLiveTvVisible: (showLiveTv) => commit({ showLiveTv }),
     setHomeCardColumns: (homeCardColumns) => commit({ homeCardColumns }, services.applyCardSize),
+    setTileOpacity: (tileOpacity) => commit({ tileOpacity }),
     setHomeAppLayout: (homeAppLayout) => commit({ homeAppLayout }, services.applyCardSize),
     setHomeLayout: (homeLayout) => commit({ homeLayout }),
     setHdmiVisibility: (hideDisconnectedHdmi) => commit({ hideDisconnectedHdmi }),

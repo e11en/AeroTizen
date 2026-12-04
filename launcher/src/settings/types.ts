@@ -93,6 +93,7 @@ export interface SettingsActions {
   setSpeed(direction: number): void;
   setTempUnit(unit: TemperatureUnit): void;
   setTheme(theme: Theme): void;
+  setTileOpacity(percent: number): void;
   setTimeFormat(format: TimeFormat | "none"): void;
   setTimeVisible(visible: boolean): void;
   setTimeZone(source: TimeZoneSource): void;

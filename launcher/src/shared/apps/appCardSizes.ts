@@ -19,3 +19,13 @@ export const getAppGridColumns = (homeColumns: number, page: "home" | "apps") =>
   const size = sizes.find((size) => size.columns.home === homeColumns) ?? APP_CARD_SIZES.veryLarge;
   return size.columns[page];
 };
+
+// Percent opacity of unfocused Home tiles; the focused tile always stays opaque.
+export const TILE_OPACITY_OPTIONS = [
+  { value: "100", labelKey: "appearance.opacityOff" },
+  { value: "85", labelKey: "appearance.opacityLight" },
+  { value: "70", labelKey: "appearance.opacityMedium" },
+  { value: "55", labelKey: "appearance.opacityStrong" },
+] as const;
+
+export const TILE_OPACITY_VALUES: readonly number[] = TILE_OPACITY_OPTIONS.map((option) => Number(option.value));
